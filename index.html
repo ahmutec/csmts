@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Awolia College Student Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="icon" href="aw.png">
+<link rel="preload" as="image" href="aw.png" fetchpriority="high">
+<link rel="preload" as="image" href="bg.webp" type="image/webp" fetchpriority="high">
+
+<!-- ================= INTERNAL CSS (formerly styles.css) ================= -->
+<style>
+/* ================= GENERAL ================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow: hidden; /* no scroll */
+}
+
+/* ================= LAYOUT ================= */
+body {
+  display: flex;
+  flex-direction: column;
+ background-image:img.png;
+  background-color: #dff0e6;
+}
+
+/* ================= NAVBAR ================= */
+.top-bar {
+  background: #18a64a;
+  padding: 4px 0;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.top-bar9  { background: #076c2a; position: sticky; top: 0; z-index: 1000; }
+.top-bar10 { background: #b5a305; position: sticky; top: 0; z-index: 1000; }
+.top-bar11 { background: #be0505; position: sticky; top: 0; z-index: 1000; }
+.top-bar12 { background: #180e9de4; position: sticky; top: 0; z-index: 1000; }
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+.navbar-brand img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ================= BUTTONS ================= */
+.nav-btn {
+  background: #1e88e5;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+.nav-btn:hover {
+  background: #1565c0;
+  color: #fff;
+}
+
+/* ================= DROPDOWN STYLE ================= */
+.dropdown-menu {
+  background: #05005c;
+  border: 2px solid #00ff88;
+  border-radius: 15px;
+  padding: 20px;
+  min-width: 200px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+.tab {
+  color: #fff;
+  padding: 5px 15px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.dropdown-item {
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.tab:hover {
+  padding: 5px 15px;
+  border-radius: 10px;
+  color: #000;
+  border: 3px solid #00ff88;
+  transform: translateX(2px);
+}
+.dropdown-item:hover {
+  background: #00ff88;
+  color: #000;
+  transform: translateX(6px);
+}
+.dropdown.dropend .dropdown-menu {
+  margin-left: 1px !important;
+}
+
+/* ===== Hover dropdown (desktop only) ===== */
+@media (min-width: 992px) {
+  .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
+@media (max-width: 768px) {
+  .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 1px;
+    flex-direction: column;
+  }
+  .grade-menu { position: relative; }
+  .grade-menu .dropdown-menu {
+    top: 0;
+    left: 27%;
+    margin-left: 4px;
+  }
+  .grade-menu:hover .dropdown-menu { display: block; }
+}
+
+/* ================= CLOCK ================= */
+.clock-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #1b5e20, #000);
+  border: 3px solid #ffb300;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(255,179,0,0.7);
+}
+#clock-time { font-size: 1.2rem; }
+#clock-ampm { font-size: 0.6rem; color: #ffeb3b; }
+
+/* ================= HERO ================= */
+.hero {
+  background: url("img.png") center/cover no-repeat, #dff0e6;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.portal-box {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+  border: 2px solid red;
+  border-radius: 15px;
+  padding: clamp(0.20rem, 1vw, 0.5rem);
+  margin: clamp(0.1rem, 1.5vw, 0.2rem) auto;
+  max-width: 90%;
+  background-color: #200670;
+  color: rgb(239, 229, 229);
+}
+
+.portal-title {
+  font-family: Georgia, "Times New Roman", serif;
+  background: rgb(145, 249, 178);
+  text-align: center;
+  justify-content: center;
+  color: #1a1908;
+  font-weight: bold;
+  padding: 0;
+  font-size: 40px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: rgb(17, 90, 40);
+  color: #fff;
+  flex-shrink: 0;
+  padding: 4px 6px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+/* ================= MOBILE ================= */
+.navbar-toggler {
+  border: 2px solid #f2f2f2;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.navbar-toggler-icon {
+  filter: invert(92%);
+  width: 1.5em;
+  height: 1.5em;
+}
+
+@media (max-width: 576px) {
+  .portal-title { font-size: 1.0rem; }
+  .portal-box {
+    font-size: clamp(0.625rem, 3vw, 0.75rem);
+    padding: 8px 10px;
+    margin: 0.5rem auto;
+  }
+}
+@media (max-width: 768px) {
+  .portal-title { font-size: 1.1rem; }
+}
+
+.contact-info {
+  background: rgb(17, 90, 40);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.marquee-container {
+  background: rgba(14, 78, 126, 0.7);
+  width: 90%;
+  height: 26px;
+  overflow: hidden;
+  border: 2px solid #7bff00;
+  border-radius: 10px;
+  flex-shrink: 0;
+  text-align: center;
+  margin-left: 10px;
+}
+.marquee-container marquee { line-height: 26px; }
+.marquee-container h1 {
+  font-size: 1rem;
+  color: #fbd203;
+  font-weight: bold;
+  margin: 0;
+}
+@media (max-width: 360px) {
+  .contact-info { display: none; }
+}
+
+/* ===== Equal-size nav buttons ===== */
+.grade-menu .nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+.grade-menu .nav-btn .nav-link {
+  padding: 0;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== Modern nav buttons ===== */
+.grade-menu .nav-btn {
+  background: linear-gradient(135deg, #0b3d91, #1e88e5) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s ease;
+}
+.grade-menu .nav-btn[style*="teal"] {
+  background: linear-gradient(135deg, #f9a825, #ffd54f) !important;
+  color: #1a1a1a !important;
+}
+.grade-menu .nav-btn[style*="teal"] .nav-link { color: #1a1a1a; }
+
+.grade-menu .nav-btn .nav-link,
+.grade-menu .nav-btn .tab {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  border: none;
+  transform: none;
+}
+.grade-menu .nav-btn:hover,
+.grade-menu .nav-btn:focus {
+  background: #fff !important;
+  color: #0b3d91 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.grade-menu .nav-btn:hover .nav-link { color: #0b3d91; }
+
+/* 📱 Phone: stacked, same width */
+@media (max-width: 991.98px) {
+  .grade-menu { width: 210px; }
+}
+
+/* 💻 Computer: one row, same width */
+@media (min-width: 992px) {
+  .top-bar .container { max-width: 100%; }
+  #mainMenu > .d-flex {
+    flex-wrap: nowrap;
+    gap: 10px !important;
+  }
+  .grade-menu {
+    width: 165px;
+    flex: 0 0 165px;
+  }
+  .grade-menu .nav-btn {
+    font-size: 0.95rem;
+    padding: 10px 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg top-bar">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="#">
+      <img src="aw.png" alt="Logo" width="60" height="60" fetchpriority="high" decoding="async">
+      Awolia College
+    </a>
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse justify-content-center" id="mainMenu">
+      <div class="d-flex flex-column flex-lg-row gap-2">
+
+        <div class="dropdown grade-menu">
+          <button class="btn nav-btn">
+            <a class="tab nav-link active" href="index.html">Home</a>
+          </button>
+        </div>
+
+        <div class="dropdown grade-menu">
+          <button class="btn nav-btn" style="background-color: teal;">
+            <a class="tab nav-link active" href="#/">ACT</a>
+          </button>
+        </div>
+
+        <div class="dropdown grade-menu">
+          <button class="btn nav-btn dropdown-toggle" data-bs-toggle="dropdown"> 
+            <i class="fas fa-graduation-cap"></i> Assessment
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Degree.html">Degree</a></li>
+            <li><a class="dropdown-item" href="DipEx.html">Diploma(EX)</a></li>
+            <li><a class="dropdown-item" href="DipR.html">Diploma(R)</a></li>
+          </ul>
+        </div>
+
+        <div class="dropdown grade-menu">
+          <button class="btn nav-btn dropdown-toggle" data-bs-toggle="dropdown">
+            <i class="fas fa-book"></i> Transcript
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="Degreet.html">Degree</a></li>
+            <li><a class="dropdown-item" href="DipExt.html">Diploma(EX)</a></li>
+            <li><a class="dropdown-item" href="DipRt.html">Diploma(R)</a></li>
+          </ul>
+        </div>
+
+        <div class="dropdown grade-menu">
+          <button class="btn nav-btn">
+            <a class="tab nav-link active" href="#">Online Exam</a>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Clock (desktop only) -->
+    <div class="clock-box d-none d-lg-flex">
+      <div id="clock-time">00:00</div>
+      <div id="clock-ampm">AM</div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="marquee-container">
+  <marquee behavior="scroll" direction="left" scrollamount="2" onmouseover="this.stop()" onmouseout="this.start()">
+    <h1>WELCOME TO AWOLIA COLLEGE STUDENTS ONLINE PORTAL</h1>
+  </marquee>
+</div>
+
+<div class="portal-title">
+  <h2>Department of Arabic Language & Literature</h2>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<section class="hero">
+  <div class="portal-box">
+    <p>
+      This portal provides access to assignments, projects, activities,
+      mid-exams, final exams, and total scores calculated from 100%.
+    </p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  © 2024 Ahmu-Tec | Academic Portal
+  <div class="contact-info">
+    <p><i class="fas fa-phone"></i> Phone: +251 912 66 87 87</p>
+    <p><i class="fas fa-envelope"></i> Email: abuhanifa0915@gmail.com</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Clock Script -->
+<script>
+function updateClock() {
+  const now = new Date();
+  let hours = now.getHours();
+  let minutes = now.getMinutes();
+  let ampm = hours >= 12 ? "PM" : "AM";
+
+  hours = hours % 12 || 12;
+  minutes = minutes < 10 ? "0" + minutes : minutes;
+
+  document.getElementById("clock-time").textContent = hours + ":" + minutes;
+  document.getElementById("clock-ampm").textContent = ampm;
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>

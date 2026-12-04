@@ -1,0 +1,223 @@
+/* ================= GENERAL ================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  overflow: hidden; /* no scroll */
+}
+
+/* ================= LAYOUT ================= */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar height fixed */
+.top-bar {
+  padding: 4px 0;
+  flex-shrink: 0;
+}
+
+/* ================= NAVBAR ================= */
+.top-bar {
+  background: #18a64a;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.navbar-brand img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ================= BUTTONS ================= */
+.nav-btn {
+  background: #1e88e5;
+  color: #fff;
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+
+.nav-btn:hover {
+  background: #1565c0;
+  color: #fff;
+}
+
+/* ================= DROPDOWN STYLE ================= */
+.dropdown-menu {
+  background: #05005c;
+  border: 2px solid #00ff88;
+  border-radius: 15px;
+  padding: 10px;
+  min-width: 200px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.dropdown-item {
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background: #00ff88;
+  color: #000;
+  transform: translateX(6px);
+}
+
+/* ===== Hover dropdown (desktop only) ===== */
+@media (min-width: 992px) {
+  .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+/* ================= CLOCK ================= */
+.clock-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #1b5e20, #000);
+  border: 3px solid #ffb300;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(255,179,0,0.7);
+}
+
+#clock-time {
+  font-size: 1.2rem;
+}
+
+#clock-ampm {
+  font-size: 0.6rem;
+  color: #ffeb3b;
+}
+
+/* ================= HERO ================= */
+.hero {
+  background-color: #08cd81; 
+ background: url("img.png") center/cover no-repeat;
+   background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  flex: 1; /* takes remaining space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+/* ================= PORTAL ================= */
+.portal-box {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.6rem, 2.5vw, 0.875rem); /* ✅ SAME MIN SIZE */
+  border: 4px groove rgb(241, 10, 152);
+  border-radius: 10px;
+  padding: clamp(0.15rem, 1vw, 0.5rem);
+  margin: clamp(0.1rem, 1.5vw, 0.2rem) auto;
+  max-width: 90%;
+  background-color: #260a7a;
+  color: rgb(239, 229, 229);
+}
+
+/* ✅ ONLY CHANGED PART */
+.portal-title {
+  font-family: Georgia, "Times New Roman", serif;
+  background: rgb(129, 235, 162);
+  font-size: clamp(1rem, 5vw, 4rem); /* fixed: 2.rem → 2rem, 30vw → realistic 5vw */
+  text-align: center;
+  color: #0b0202;
+  font-weight: bold;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: rgb(17, 90, 40);
+  color: #fff;
+  flex-shrink: 0;
+  padding: 4px 6px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+/* ================= MOBILE ================= */
+.navbar-toggler {
+  border: 2px solid #f2f2f2;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.navbar-toggler-icon {
+  filter: invert(92%);
+  width: 1.5em;
+  height: 1.5em;
+}
+
+/* ================= CONTACT ================= */
+.contact-info {
+  background: rgb(17, 90, 40);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+/* ================= MARQUEE ================= */
+.marquee-container {
+  background: rgba(0, 0, 0, 0.7);
+  width: 90%;
+  height: 26px;
+  overflow: hidden;
+  border: 2px solid #ff9800;
+  border-radius: 10px;
+  flex-shrink: 0;
+  text-align: center;
+  margin-left: 10px;
+}
+
+.marquee-container marquee {
+  line-height: 26px;
+}
+
+.marquee-container h1 {
+  font-size: 1rem;
+  color: #ffeb3b;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Hide contact info on very small phones */
+@media (max-width: 360px) {
+  .contact-info {
+    display: none;
+  }
+}
+
